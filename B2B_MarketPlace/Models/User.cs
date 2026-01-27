@@ -13,6 +13,8 @@ namespace B2B_MarketPlace.Models
 
         public UserRole Role { get; set; }
 
+        public ICollection<Order_Item> Order_Items { get; set; }
+
 
         // Navigation 
         public ICollection<Product> Products { get; set; }

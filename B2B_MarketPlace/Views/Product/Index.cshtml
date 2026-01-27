@@ -1,0 +1,41 @@
+﻿
+@model IEnumerable<B2B_MarketPlace.Models.Product>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Products</h2>
+        <a asp-action="Create" class="btn btn-primary">+ Add Product</a>
+    </div>
+
+    <table class="table table-hover table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Quantity Avilable</th>
+                <th style="width:150px">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Price</td>
+                    <td>@item.Description</td>
+                    <td>@item.QuantityAvilable</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.ProductId"
+                           class="btn btn-sm btn-warning">Edit</a>
+
+                        <a asp-action="Delete" asp-route-id="@item.ProductId"
+                           class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

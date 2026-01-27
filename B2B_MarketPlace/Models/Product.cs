@@ -1,4 +1,6 @@
-﻿namespace B2B_MarketPlace.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace B2B_MarketPlace.Models
 {
     public class Product
     {
@@ -14,6 +16,7 @@
         public string ProductName { get; set; }
         public string Description { get; set; }
 
+        [Column(TypeName = "decimal(18,2)")]
         public decimal Price { get; set; }
 
         public int QuantityAvilable { get; set; }

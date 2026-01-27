@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace B2B_MarketPlace.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialMarketplaceSchema : Migration
+    public partial class initialcase : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -119,7 +119,7 @@ namespace B2B_MarketPlace.Migrations
                 name: "Order_Items",
                 columns: table => new
                 {
-                    OrderItemId = table.Column<int>(type: "int", nullable: false)
+                    Order_ItemId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     OrderId = table.Column<int>(type: "int", nullable: false),
                     ProductId = table.Column<int>(type: "int", nullable: false),
@@ -129,7 +129,7 @@ namespace B2B_MarketPlace.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Order_Items", x => x.OrderItemId);
+                    table.PrimaryKey("PK_Order_Items", x => x.Order_ItemId);
                     table.ForeignKey(
                         name: "FK_Order_Items_Orders_OrderId",
                         column: x => x.OrderId,
@@ -141,13 +141,13 @@ namespace B2B_MarketPlace.Migrations
                         column: x => x.ProductId,
                         principalTable: "Products",
                         principalColumn: "ProductId",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Order_Items_Users_SellerId",
                         column: x => x.SellerId,
                         principalTable: "Users",
                         principalColumn: "userId",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(

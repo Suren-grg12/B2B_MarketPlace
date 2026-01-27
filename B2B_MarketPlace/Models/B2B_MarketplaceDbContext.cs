@@ -32,6 +32,29 @@ namespace B2B_MarketPlace.Models
             modelBuilder.Entity<User>()
                 .Property(u => u.Role)
                 .HasConversion<string>();
+
+            modelBuilder.Entity<Order_Item>()
+                .HasOne(oi => oi.Order)
+                .WithMany(o => o.Order_Items)
+                .HasForeignKey(oi => oi.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Order_Item>()
+                .HasOne(oi => oi.Product)
+                .WithMany(p => p.Order_Items)
+                .HasForeignKey(oi => oi.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Order_Item>()
+                .HasOne(oi => oi.Seller)
+                .WithMany(u => u.Order_Items)
+                .HasForeignKey(oi => oi.SellerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+
+
+
             /*
             // Enum conversions (optional: store as string for readability)
             modelBuilder.Entity<User>()

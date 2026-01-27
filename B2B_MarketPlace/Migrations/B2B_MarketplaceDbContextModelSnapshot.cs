@@ -78,11 +78,11 @@ namespace B2B_MarketPlace.Migrations
 
             modelBuilder.Entity("B2B_MarketPlace.Models.Order_Item", b =>
                 {
-                    b.Property<int>("OrderItemId")
+                    b.Property<int>("Order_ItemId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderItemId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Order_ItemId"));
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
@@ -99,7 +99,7 @@ namespace B2B_MarketPlace.Migrations
                     b.Property<int>("quantity")
                         .HasColumnType("int");
 
-                    b.HasKey("OrderItemId");
+                    b.HasKey("Order_ItemId");
 
                     b.HasIndex("OrderId");
 
@@ -219,13 +219,13 @@ namespace B2B_MarketPlace.Migrations
                     b.HasOne("B2B_MarketPlace.Models.Product", "Product")
                         .WithMany("Order_Items")
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("B2B_MarketPlace.Models.User", "Seller")
-                        .WithMany()
+                        .WithMany("Order_Items")
                         .HasForeignKey("SellerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Order");
@@ -285,6 +285,8 @@ namespace B2B_MarketPlace.Migrations
 
             modelBuilder.Entity("B2B_MarketPlace.Models.User", b =>
                 {
+                    b.Navigation("Order_Items");
+
                     b.Navigation("Orders");
 
                     b.Navigation("Products");

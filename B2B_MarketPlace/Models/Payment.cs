@@ -1,4 +1,5 @@
-﻿using System.Reflection.Metadata;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Reflection.Metadata;
 
 namespace B2B_MarketPlace.Models
 {
@@ -7,8 +8,11 @@ namespace B2B_MarketPlace.Models
         public int PaymentId { get; set; }
 
         public int OrderId { get; set; }
+
+        [ForeignKey("OrderId")]
         public Order Order { get; set; }
 
+       [Column(TypeName = "decimal(18,2)")]
         public Decimal Amount { get; set; }
 
         public PaymentMethod Method { get; set; }

@@ -1,4 +1,6 @@
-﻿namespace B2B_MarketPlace.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace B2B_MarketPlace.Models
 {
     public class Order
     {
@@ -10,6 +12,8 @@
         public UserRole Buyer { get; set; }
 
         public DateTime OrderDate { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
 
         public decimal TotalAmount { get; set; }
 
