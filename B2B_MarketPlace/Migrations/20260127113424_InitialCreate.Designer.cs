@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace B2B_MarketPlace.Migrations
 {
     [DbContext(typeof(B2B_MarketplaceDbContext))]
-    [Migration("20260122045314_initialcase")]
-    partial class initialcase
+    [Migration("20260127113424_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

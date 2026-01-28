@@ -1,5 +1,11 @@
-﻿
-@model IEnumerable<B2B_MarketPlace.Models.Product>
+﻿@model IEnumerable<B2B_MarketPlace.Models.Product>
+
+<h2>Products List</h2>
+
+@if (TempData["insertMessage"] != null)
+{
+    <p style="color:green">@TempData["insertMessage"]</p>
+}
 
 <div class="container mt-4">
 
@@ -14,7 +20,7 @@
                 <th>Name</th>
                 <th>Price</th>
                 <th>Description</th>
-                <th>Quantity Avilable</th>
+                <th>Quantity Available</th>
                 <th style="width:150px">Action</th>
             </tr>
         </thead>
@@ -28,11 +34,8 @@
                     <td>@item.Description</td>
                     <td>@item.QuantityAvilable</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.ProductId"
-                           class="btn btn-sm btn-warning">Edit</a>
-
-                        <a asp-action="Delete" asp-route-id="@item.ProductId"
-                           class="btn btn-sm btn-danger">Delete</a>
+                        <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-danger">Delete</a>
                     </td>
                 </tr>
             }

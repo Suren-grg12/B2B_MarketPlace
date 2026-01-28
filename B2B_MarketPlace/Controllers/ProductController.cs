@@ -10,9 +10,9 @@ namespace B2B_MarketPlace.Controllers
         private readonly B2B_MarketplaceDbContext _dbcontext;
 
         // Constructor: ASP.Net core injects AppDbContext here
-        public ProductController(B2B_MarketplaceDbContext db)
+        public ProductController(B2B_MarketplaceDbContext dbcontext)
         {
-            _dbcontext = db; // Save the DbContext for use in controller actions
+            _dbcontext = dbcontext; // Save the DbContext for use in controller actions
         }
 
         // Index Action: List all products
@@ -32,23 +32,16 @@ namespace B2B_MarketPlace.Controllers
 
         public IActionResult Create(Product p)
         {
-            if (ModelState.IsValid == true)
+            if (ModelState.IsValid)
             {
-
                 _dbcontext.Products.Add(p);
-                int a = _dbcontext.SaveChanges();
-                if (a > 0)
-                {
-                    TempData["insertMessage"] = "Inserted";
-                    return RedirectToAction("Index");
-                }
-                else
-                {
-                    ViewBag.insertMessage = "<script>alert('Not Inserted')";
-                }
+                _dbcontext.SaveChanges();
 
+                TempData["insertMessage"] = "Product inserted successfully";
+                return RedirectToAction("Index");
             }
-            return View();
+
+            return View(p); // keep entered data
         }
 
         public ActionResult Delete(int id)
@@ -74,11 +67,6 @@ namespace B2B_MarketPlace.Controllers
             var details = _dbcontext.Products.Where(model => model.ProductId == id).FirstOrDefault();
             return View(details);
         }
-
-
-
-
-
 
 
     }
